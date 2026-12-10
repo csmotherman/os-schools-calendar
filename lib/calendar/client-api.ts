@@ -1,0 +1,2 @@
+export async function request<T>(payload?:object):Promise<T>{const r=await fetch('/api/calendar',payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store'}:{cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error??'Request failed.');return data as T}
+export function privateLink(id:string,edit:string){return window.location.origin+'/#'+id+'.'+edit}
