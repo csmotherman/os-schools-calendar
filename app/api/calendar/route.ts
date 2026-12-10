@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server'
-import {config,db,checkPassword,session,isAdmin,rate,hash,token,findPrivate,submissionColumns} from '@/lib/calendar/public-server'
+import {config,db,checkPassword,session,isAdmin,rate,hash,token,findPrivate,submissionColumns,CalendarServiceError} from '@/lib/calendar/public-server'
 import {cleanDraft,uuid,type Submission} from '@/lib/calendar/public-model'
 export const dynamic='force-dynamic'
 export const runtime='nodejs'
@@ -10,7 +10,7 @@ function id(v:unknown):v is string{return typeof v==='string'&&uuid.test(v)}
 function expectedRevision(v:unknown):v is number{return typeof v==='number'&&Number.isInteger(v)&&v>0}
 function ip(req:NextRequest){return hash((req.headers.get('x-vercel-forwarded-for')??req.headers.get('x-forwarded-for')??'unknown').split(',')[0].trim())}
 function authorized(req:NextRequest){return isAdmin(req.cookies.get(cookie)?.value)}
-export async function GET(){try{return json(await config())}catch{return fail('Calendar service temporarily unavailable.',503)}}
+export async function GET(){try{return json(await config())}catch(e){const code=e instanceof CalendarServiceError?e.code:'UNEXPECTED_SERVER_ERROR';console.error('Calendar config unavailable',{code});return json({error:'Calendar service temporarily unavailable.',code},503)}}
 export async function POST(req:NextRequest){
   try{
     const origin=req.headers.get('origin')
