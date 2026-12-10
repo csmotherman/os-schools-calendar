@@ -1,25 +1,8 @@
 import type { Metadata } from 'next'
-import { ProgramTopNav } from '@/components/program-top-nav'
-import { AdminTopNav } from '@/components/admin-top-nav'
+import Link from 'next/link'
 import './globals.css'
-import './navigation.css'
-import './modern-theme.css'
-import './usability.css'
-import './refresh.css'
-
-export const metadata: Metadata = {
-  title: 'Oakland Schools GSRP Calendar',
-  description: 'Oakland Schools GSRP calendar management application',
-}
-
+import './offline.css'
+export const metadata: Metadata = { title: 'Oakland Schools GSRP Calendar', description: 'Create and review program calendars' }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>
-        <ProgramTopNav />
-        <AdminTopNav />
-        {children}
-      </body>
-    </html>
-  )
+  return <html lang="en"><body><header className="offline-nav"><Link href="/">Oakland Schools | GSRP Calendars</Link><nav><Link href="/">Create calendar</Link><Link href="/admin">Review files</Link></nav></header>{children}</body></html>
 }

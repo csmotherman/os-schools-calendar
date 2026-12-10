@@ -1,8 +1,2 @@
-import { redirect } from 'next/navigation'
-import { getAccessState } from '@/lib/auth/access'
-
-export default async function HomePage() {
-  const { user } = await getAccessState()
-
-  redirect(user ? '/dashboard' : '/login')
-}
+import { CalendarCreator } from '@/components/offline-workflow'
+export default function HomePage() { return <CalendarCreator /> }
